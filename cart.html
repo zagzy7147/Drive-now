@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveNow - Mini E‑Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="cart">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="logo">🚗</span><span data-i18n="brand_name">DriveNow</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="products.html" data-i18n="nav_products">สินค้า</a>
+      <a href="cart.html" data-i18n="nav_cart">ตะกร้า</a>
+      <a href="checkout.html" data-i18n="nav_checkout">ชำระเงิน</a>
+      <a href="contact.html" data-i18n="nav_contact">ติดต่อ</a>
+    </nav>
+    <div class="header-actions">
+      <button id="langToggle" class="btn ghost" aria-label="Toggle language">TH / EN</button>
+      <a class="cart-indicator" href="cart.html" aria-label="Cart">
+        <span>🛒</span><span id="cartCount" class="badge">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <h1 data-i18n="cart_title">ตะกร้าสินค้า</h1>
+  <div id="cartContainer" class="card"></div>
+  <div class="cart-actions">
+    <a href="products.html" class="btn ghost" data-i18n="cart_continue">เลือกสินค้าต่อ</a>
+    <a href="checkout.html" class="btn primary" data-i18n="cart_checkout">ไปชำระเงิน</a>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> <span data-i18n="brand_name">DriveNow</span> · <span data-i18n="footer_rights">สงวนลิขสิทธิ์</span></p>
+  </div>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

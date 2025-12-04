@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveNow - Mini E‑Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="checkout">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="logo">🚗</span><span data-i18n="brand_name">DriveNow</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="products.html" data-i18n="nav_products">สินค้า</a>
+      <a href="cart.html" data-i18n="nav_cart">ตะกร้า</a>
+      <a href="checkout.html" data-i18n="nav_checkout">ชำระเงิน</a>
+      <a href="contact.html" data-i18n="nav_contact">ติดต่อ</a>
+    </nav>
+    <div class="header-actions">
+      <button id="langToggle" class="btn ghost" aria-label="Toggle language">TH / EN</button>
+      <a class="cart-indicator" href="cart.html" aria-label="Cart">
+        <span>🛒</span><span id="cartCount" class="badge">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <h1 data-i18n="checkout_title">ชำระเงิน</h1>
+  <div id="orderSummary" class="card"></div>
+  <form id="checkoutForm" class="card form-grid">
+    <h2 data-i18n="checkout_info">ข้อมูลผู้รับสินค้า</h2><br>
+    <label>
+      <span data-i18n="label_fullname">ชื่อ-นามสกุล</span>
+      <input type="text" name="fullname" required>
+    </label><br>
+    <label>
+      <span data-i18n="label_phone">เบอร์โทร</span>
+      <input type="tel" name="phone" required pattern="^[0-9\-\+\s]{8,15}$">
+    </label>
+    <label class="full">
+      <span data-i18n="label_email">อีเมล</span>
+      <input type="email" name="email" required>
+    </label>
+    <label class="full">
+      <span data-i18n="label_address">ที่อยู่จัดส่ง</span>
+      <input type="text" name="address" required>
+    </label>
+    <label>
+      <span data-i18n="label_city">เขต/อำเภอ</span>
+      <input type="text" name="city" required>
+    </label><br>
+    <label>
+      <span data-i18n="label_province">จังหวัด</span>
+      <input type="text" name="province" required>
+    </label><br>
+    <label>
+      <span data-i18n="label_postal">รหัสไปรษณีย์</span>
+      <input type="text" name="postal" required pattern="^[0-9]{5}$">
+    </label><br>
+
+    <h2 data-i18n="checkout_payment">วิธีชำระเงิน</h2><br>
+    <label class="radio"><input type="radio" name="payment" value="cod" checked> <span data-i18n="pay_cod">เก็บเงินปลายทาง (มัดจำ 10%)</span></label><br>
+    <label class="radio"><input type="radio" name="payment" value="bank"> <span data-i18n="pay_bank">โอนผ่านธนาคาร</span></label><br>
+
+    <h2 data-i18n="checkout_shipping">การจัดส่ง</h2><br>
+    <label>
+      <span data-i18n="label_shipping">วิธีจัดส่ง</span>
+      <select name="shipping">
+        <option value="standard" data-i18n="ship_std">มาตรฐาน (3–5 วัน)</option>
+        <option value="express" data-i18n="ship_exp">ด่วน (1–2 วัน)</option>
+      </select>
+    </label><br>
+
+    <div class="row actions">
+      <button class="btn primary" type="submit" data-i18n="btn_place_order">ยืนยันคำสั่งซื้อ</button>
+      <button class="btn ghost" type="reset" data-i18n="btn_reset">ล้าง</button>
+    </div>
+  </form>
+
+  <div id="orderSuccess" class="hidden card success"></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> <span data-i18n="brand_name">DriveNow</span> · <span data-i18n="footer_rights">สงวนลิขสิทธิ์</span></p>
+  </div>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

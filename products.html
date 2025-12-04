@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveNow - Mini E‑Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="products">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="logo">🚗</span><span data-i18n="brand_name">DriveNow</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="products.html" data-i18n="nav_products">สินค้า</a>
+      <a href="cart.html" data-i18n="nav_cart">ตะกร้า</a>
+      <a href="checkout.html" data-i18n="nav_checkout">ชำระเงิน</a>
+      <a href="contact.html" data-i18n="nav_contact">ติดต่อ</a>
+    </nav>
+    <div class="header-actions">
+      <button id="langToggle" class="btn ghost" aria-label="Toggle language">TH / EN</button>
+      <a class="cart-indicator" href="cart.html" aria-label="Cart">
+        <span>🛒</span><span id="cartCount" class="badge">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <h1 data-i18n="products_title">สินค้าทั้งหมด</h1>
+
+  <form id="filterForm" class="card filter-form">
+    <div class="row">
+      <label>
+        <span data-i18n="form_search">ค้นหา</span>
+        <input type="search" id="searchInput" name="q" placeholder="เช่น EV, Sport, สีแดง" />
+      </label>
+      <label>
+        <span data-i18n="form_category">หมวดหมู่</span>
+        <select id="categorySelect" name="category">
+          <option value="all" data-i18n="cat_all">ทั้งหมด</option>
+          <option value="EV">EV</option>
+          <option value="Gasoline" data-i18n="cat_gas_title">น้ำมัน</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="form_min">ราคาต่ำสุด (฿)</span>
+        <input type="number" id="minPrice" name="min" min="0" step="10000" placeholder="0" />
+      </label>
+      <label>
+        <span data-i18n="form_max">ราคาสูงสุด (฿)</span>
+        <input type="number" id="maxPrice" name="max" min="0" step="10000" placeholder="2,000,000" />
+      </label>
+      <label>
+        <span data-i18n="form_sort">เรียงตาม</span>
+        <select id="sortSelect" name="sort">
+          <option value="default" data-i18n="sort_default">แนะนำ</option>
+          <option value="price_asc" data-i18n="sort_price_asc">ราคาต่ำไปสูง</option>
+          <option value="price_desc" data-i18n="sort_price_desc">ราคาสูงไปต่ำ</option>
+        </select>
+      </label>
+    </div><br>
+    <div class="row actions">
+      <button class="btn primary" type="submit" data-i18n="btn_apply">ใช้ตัวกรอง</button>
+      <button class="btn ghost" type="reset" id="resetFilters" data-i18n="btn_reset">ล้าง</button>
+    </div>
+  </form>
+
+  <div id="productGrid" class="grid3"></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> <span data-i18n="brand_name">DriveNow</span> · <span data-i18n="footer_rights">สงวนลิขสิทธิ์</span></p>
+  </div>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
